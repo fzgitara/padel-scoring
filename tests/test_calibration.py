@@ -61,3 +61,11 @@ def test_point_outside_court_is_not_clamped():
     cal = Calibration(PIXELS)
     x, y = cal.pixel_to_court(100, 950)
     assert x < 0 and y < 0
+
+
+def test_reversed_corner_order_raises():
+    near_left, near_right, far_right, far_left = PIXELS
+    with pytest.raises(ValueError):
+        Calibration([near_left, far_left, far_right, near_right])
+    with pytest.raises(ValueError):
+        Calibration([near_right, near_left, far_left, far_right])

@@ -14,15 +14,14 @@ COURT_CORNERS = np.array(
 )
 
 
-def _is_convex_quad(pixels):
-    signs = []
+def _is_convex_quad_in_order(pixels):
+    # image y points down, so near-left -> near-right -> far-right -> far-left turns the same way at every corner
     for i in range(4):
         a, b, c = pixels[i], pixels[(i + 1) % 4], pixels[(i + 2) % 4]
         cross = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
-        signs.append(cross > 0)
-        if cross == 0:
+        if cross >= 0:
             return False
-    return all(signs) or not any(signs)
+    return True
 
 
 class Calibration:
@@ -30,7 +29,7 @@ class Calibration:
         pixels = np.array(pixel_corners, dtype=np.float32)
         if pixels.shape != (4, 2):
             raise ValueError("need exactly 4 corner points (x, y)")
-        if not _is_convex_quad(pixels):
+        if not _is_convex_quad_in_order(pixels):
             raise ValueError("corners must form a convex quadrilateral, in order near-left, near-right, far-right, far-left")
         self.pixel_corners = pixels
         self._to_court = cv2.getPerspectiveTransform(pixels, COURT_CORNERS)
