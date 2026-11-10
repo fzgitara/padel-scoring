@@ -108,6 +108,16 @@ Aturan keputusan (usulan):
 - Jika model bola berjalan >= 30 fps di perangkat iOS yang realistis dan stabil pada 60+ menit, iOS menjadi pilihan utama untuk pasar klub kecil.
 - Jika butuh resolusi/fps lebih tinggi atau lebih dari satu kamera, desktop.
 
+### Target perangkat iOS (usulan, diverifikasi di Tahap 6)
+
+Angka di bawah belum diukur. Batas sebenarnya ditentukan dari benchmark model bola di perangkat nyata.
+
+- Device minimum: iPhone 13 atau lebih baru (A15+), atau iPad dengan chip A14+ (iPad Air 4+, iPad mini 6, iPad Pro).
+- iPad lebih disarankan daripada iPhone untuk sesi 60-90 menit: thermal throttling lebih lambat, layar lebih besar untuk operator.
+- Perangkat dicolok charger selama pertandingan.
+- OS minimum: iOS/iPadOS 17.
+- Pertanyaan yang harus dijawab benchmark: apakah perangkat minimum menjaga >= 30 fps selama 60+ menit dengan model bola terpilih. Jika tidak, naikkan batas device.
+
 ## 7. Target akurasi (usulan awal, ditetapkan ulang setelah Tahap 0)
 
 - Pemain terdeteksi: >= 95% frame.
